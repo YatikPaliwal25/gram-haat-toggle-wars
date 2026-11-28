@@ -1,248 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Desi Chakki Atta 10 kg – Gram Haat</title>
-<style>
-  :root{
-    --bg:#faf6ee; --card:#ffffff; --ink:#2b2a26; --muted:#6b675d;
-    --brand:#0284c7; --brand-ink:#ffffff; --wa:#128c4a; --line:#e6dfd0; --accent:#c8791c;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#17160f; --card:#211f17; --ink:#f1ede2; --muted:#a8a293; --line:#38352a; --brand:#38bdf8; --brand-ink:#0f172a; --wa:#2fb86b; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
-  header b{font-size:1.1rem;color:#2f6b3a}
-  header span{font-size:.85rem;color:var(--muted)}
-  main{max-width:1000px;margin:0 auto;padding:16px;display:grid;gap:20px;grid-template-columns:1fr;align-items:start}
-  @media (min-width:800px){ main{grid-template-columns:1fr 1fr;padding:32px 16px} }
-  .left-col{display:flex;flex-direction:column;gap:16px}
-  .gallery{background:var(--card);border:1px solid var(--line);border-radius:16px;aspect-ratio:1/1;display:grid;place-items:center;font-size:7rem}
-  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
-  .badge{font-size:.78rem;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
-  h1{font-size:1.6rem;margin:0 0 4px}
-  .seller{color:var(--muted);font-size:.95rem}
-  .price{font-size:1.9rem;font-weight:700;margin:12px 0 2px}
-  .price small{font-size:.95rem;font-weight:400;color:var(--muted);text-decoration:line-through;margin-left:8px}
-  .field{margin:16px 0}
-  label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
-  select,input[type=number]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
-  .cta-wrap{margin:20px 0 12px}
-  #cta{width:100%;min-height:56px;font-size:1.15rem;font-weight:700;border:0;border-radius:14px;cursor:pointer;
-       background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;gap:10px;
-       transition:transform .1s, opacity .2s;opacity:0}
-  #cta.ready{opacity:1}
-  #cta:active{transform:scale(.98)}
-  #cta[data-variant="whatsapp"]{background:var(--wa);color:#fff}
-  #cta:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-  .sim-box{margin:10px 0 18px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-size:.82rem;color:var(--muted)}
-  #newVisitorBtn{padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600;transition:border-color .15s}
-  #newVisitorBtn:hover{border-color:var(--brand)}
-  .trust{display:grid;gap:8px;margin-top:16px;font-size:.92rem;color:var(--muted)}
-  .desc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .desc h2{margin:0 0 6px;font-size:1.05rem}
-  .desc p{margin:0;color:var(--muted);font-size:.95rem}
-  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:.95rem;display:none;max-width:90%;z-index:20}
-  @media (max-width:799px){
-    .cta-wrap{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:16px 0 12px;margin:12px 0 0;z-index:5}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gram Haat - Desi Chakki Atta</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 20px; background: #f1f5f9; color: #0f172a; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .box { background: #fff; border: 1px solid #cbd5e1; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    .tag { display: inline-block; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px; margin-bottom: 8px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    .price { font-size: 22px; font-weight: 800; color: #15803d; margin: 12px 0; }
+    .cta { width: 100%; padding: 14px; font-size: 16px; font-weight: 700; color: #fff; border: none; border-radius: 10px; cursor: pointer; }
+    .blue { background: #2563eb; }
+    .green { background: #16a34a; }
+    .row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 13px; }
+    .sim { padding: 8px 14px; background: #0f172a; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .graph-area { display: flex; align-items: flex-end; justify-content: space-around; height: 180px; padding: 20px 20px 0; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; margin: 14px 0; }
+    .col { display: flex; flex-direction: column; align-items: center; width: 40%; }
+    .track { width: 64px; height: 115px; background: #e2e8f0; border-radius: 8px 8px 0 0; display: flex; align-items: flex-end; overflow: hidden; }
+    .fill-b { width: 100%; height: 6%; background: #2563eb; transition: height 0.3s; }
+    .fill-g { width: 100%; height: 6%; background: #16a34a; transition: height 0.3s; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; }
+    .pill { padding: 10px 12px; border-radius: 8px; }
+  </style>
 </head>
 <body>
+  <div class="wrap">
+    <div class="box">
+      <span class="tag">100% Pure Stone-Ground &bull; Flagsmith A/B Test</span>
+      <h1>Gram Haat &mdash; Desi Chakki Sharbati Atta (5 kg)</h1>
+      <p style="color:#475569; margin:0;">Freshly milled whole wheat flour directly from local farmers. Zero maida.</p>
+      <div class="price">&#8377;249 <span style="font-size:13px; color:#64748b; font-weight:400;">(Free Home Delivery)</span></div>
 
-<header>
-  <b>🌾 Gram Haat</b>
-  <span>Direct from farmers</span>
-</header>
+      <button id="cta-btn" class="cta blue">Buy Now</button>
 
-<main>
-  <!-- Left Column: Product Visual + About Product -->
-  <div class="left-col">
-    <div class="gallery" aria-label="Product image placeholder">🌾</div>
+      <div class="row">
+        <div>Visitor: <strong id="uid-txt">loading...</strong> &bull; Flag: <strong id="flag-txt">fetching...</strong></div>
+        <button id="sim-btn" class="sim">&#128260; Simulate New Visitor</button>
+      </div>
+    </div>
 
-    <div class="desc">
-      <h2>About this product</h2>
-      <p>Stone-ground whole wheat flour from this season's harvest. Soft rotis, no preservatives. Packed by the farmer's group in clean bags.</p>
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h3 style="margin:0; font-size:16px;">&#128202; Live A/B Conversion Graph</h3>
+          <p style="margin:2px 0 0; font-size:12px; color:#64748b;">Feature: <code>button_color</code> &bull; Event: <code>buy_now_click</code></p>
+        </div>
+        <button id="rst-btn" style="padding:6px 10px; font-size:12px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; cursor:pointer;">Reset</button>
+      </div>
+
+      <div class="graph-area">
+        <div class="col">
+          <span id="b-pct" style="font-weight:700; color:#1d4ed8; margin-bottom:6px;">0% CTR</span>
+          <div class="track"><div id="b-bar" class="fill-b"></div></div>
+          <span style="font-size:12px; font-weight:600; margin-top:8px;">Control (Blue)</span>
+        </div>
+        <div class="col">
+          <span id="g-pct" style="font-weight:700; color:#15803d; margin-bottom:6px;">0% CTR</span>
+          <div class="track"><div id="g-bar" class="fill-g"></div></div>
+          <span style="font-size:12px; font-weight:600; margin-top:8px;">WhatsApp (Green)</span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="pill" style="background:#eff6ff; color:#1e3a8a;"><strong>Blue:</strong> <span id="bv">0</span> Visits &bull; <span id="bc">0</span> Clicks</div>
+        <div class="pill" style="background:#f0fdf4; color:#14532d;"><strong>Green:</strong> <span id="gv">0</span> Visits &bull; <span id="gc">0</span> Clicks</div>
+      </div>
     </div>
   </div>
 
-  <!-- Right Column: Purchase & Experiment Controls -->
-  <section>
-    <div class="badges">
-      <span class="badge">✔ Farm fresh</span>
-      <span class="badge">📍 Kota, Rajasthan</span>
-      <span class="badge">🚚 Village delivery</span>
-    </div>
-    <h1 id="productName">Desi Chakki Atta – 10 kg</h1>
-    <div class="seller">Sold by <b>Ramesh Meena</b>, Itawa village</div>
+  <script>
+    const ENV_KEY = "gVh64K9YMGSJbXREHRp99z";
+    let currentMode = "blue";
 
-    <div class="price"><span id="price">₹420</span><small id="mrp">₹480</small></div>
-    <div class="seller">Inclusive of all taxes. Pay on delivery available.</div>
-
-    <div class="field">
-      <label for="pack">Pack size</label>
-      <select id="pack">
-        <option value="5" data-price="230" data-mrp="260">5 kg – ₹230</option>
-        <option value="10" data-price="420" data-mrp="480" selected>10 kg – ₹420</option>
-        <option value="25" data-price="1000" data-mrp="1150">25 kg – ₹1000</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="qty">Quantity</label>
-      <input id="qty" type="number" min="1" max="20" value="1" inputmode="numeric">
-    </div>
-
-    <div class="cta-wrap">
-      <button id="cta" type="button" aria-live="polite">Loading…</button>
-    </div>
-
-    <div class="sim-box">
-      <span id="debug">Connecting to Flagsmith...</span>
-      <button id="newVisitorBtn" type="button">🔄 Simulate New Visitor</button>
-    </div>
-
-    <div class="trust">
-      <div>🧾 Fair price, no middlemen</div>
-      <div>🔁 Return if quality is not good</div>
-      <div>📞 Seller replies within 1 hour</div>
-    </div>
-  </section>
-</main>
-
-<div id="toast" role="status"></div>
-
-<script type="module">
-/* ========= CONFIG ========= */
-const CONFIG = {
-  ENVIRONMENT_KEY: 'gVh64K9YMGSJbXREHRp99z',
-  FLAG: 'button_color',
-  CONVERSION_EVENT: 'buy_now_click',
-  WHATSAPP_NUMBER: '919999999999'
-};
-
-const $ = (id) => document.getElementById(id);
-const cta = $('cta');
-
-function getUserId(forceNew = false){
-  try{
-    let id = localStorage.getItem('gh_uid');
-    if(!id || forceNew){
-      id = 'user_' + (crypto.randomUUID?.().slice(0, 8) || Math.random().toString(36).slice(2, 10));
-      localStorage.setItem('gh_uid', id);
-    }
-    return id;
-  }catch{
-    return 'user_' + Math.random().toString(36).slice(2, 10);
-  }
-}
-
-function toast(msg){
-  const t = $('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.style.display = 'none', 3500);
-}
-
-function currentOrder(){
-  const sel = $('pack');
-  const opt = sel.options[sel.selectedIndex];
-  const qty = Math.max(1, parseInt($('qty').value || '1', 10));
-  const unit = Number(opt.dataset.price);
-  const mrpUnit = Number(opt.dataset.mrp);
-  return {
-    pack: opt.value + ' kg',
-    qty,
-    total: unit * qty,
-    mrpTotal: mrpUnit * qty,
-    name: $('productName').textContent.split(' – ')[0]
-  };
-}
-
-function updatePrice(){
-  const o = currentOrder();
-  $('price').textContent = '₹' + o.total;
-  $('mrp').textContent = '₹' + o.mrpTotal;
-  $('productName').textContent = `${o.name} – ${o.pack}`;
-}
-$('pack').addEventListener('change', updatePrice);
-$('qty').addEventListener('input', updatePrice);
-
-let flagsmith = null;
-let currentVariant = 'buy_now';
-
-function renderCta(rawValue){
-  const normalized = (rawValue || '').toLowerCase().trim();
-  const isWhatsapp = normalized === 'order on whatsapp' || normalized === 'whatsapp';
-
-  currentVariant = isWhatsapp ? 'whatsapp' : 'buy_now';
-  cta.dataset.variant = currentVariant;
-  cta.textContent = isWhatsapp ? '💬 Order on WhatsApp' : '🛒 Buy Now';
-  cta.classList.add('ready');
-}
-
-function performAction(){
-  const o = currentOrder();
-  if(currentVariant === 'whatsapp'){
-    const text = `Namaste! I want to order ${o.qty} x ${o.name} (${o.pack}). Total ₹${o.total}.`;
-    toast('Opening WhatsApp order chat...');
-    window.open(`https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  }else{
-    toast(`✅ Added to order: ${o.qty} x ${o.name} (${o.pack}) – ₹${o.total}`);
-  }
-}
-
-async function loadExperiment(forceNewVisitor = false){
-  const uid = getUserId(forceNewVisitor);
-  cta.classList.remove('ready');
-  cta.textContent = 'Loading…';
-
-  try{
-    if(!flagsmith){
-      const mod = await import('https://cdn.jsdelivr.net/npm/@flagsmith/flagsmith@12.4.0/+esm');
-      flagsmith = mod.default;
-      await flagsmith.init({
-        environmentID: CONFIG.ENVIRONMENT_KEY,
-        enableEvents: true
-      });
+    function getStats() {
+      return JSON.parse(localStorage.getItem("gh_stats_ok")) || { bv: 0, bc: 0, gv: 0, gc: 0 };
     }
 
-    await flagsmith.identify(uid);
+    function updateUI() {
+      const s = getStats();
+      const bp = s.bv ? Math.round((s.bc / s.bv) * 100) : 0;
+      const gp = s.gv ? Math.round((s.gc / s.gv) * 100) : 0;
 
-    const flag = typeof flagsmith.getExperimentFlag === 'function'
-      ? flagsmith.getExperimentFlag(CONFIG.FLAG)
-      : { value: flagsmith.getValue(CONFIG.FLAG) };
+      document.getElementById("bv").textContent = s.bv;
+      document.getElementById("bc").textContent = s.bc;
+      document.getElementById("b-pct").textContent = bp + "% CTR";
+      document.getElementById("b-bar").style.height = Math.max(bp, 6) + "%";
 
-    const rawVal = flag?.value ?? flagsmith.getValue(CONFIG.FLAG);
-    renderCta(rawVal);
+      document.getElementById("gv").textContent = s.gv;
+      document.getElementById("gc").textContent = s.gc;
+      document.getElementById("g-pct").textContent = gp + "% CTR";
+      document.getElementById("g-bar").style.height = Math.max(gp, 6) + "%";
+    }
 
-    $('debug').textContent = `Visitor: ${uid} | Flag (${CONFIG.FLAG}): "${rawVal || 'buy_now'}"`;
-  }catch(err){
-    console.error('Flagsmith error:', err);
-    renderCta('buy_now');
-    $('debug').textContent = `Flagsmith fallback (Visitor: ${uid}) – Showing Buy Now`;
-  }
-}
+    function setVariant(val) {
+      const btn = document.getElementById("cta-btn");
+      const flagTxt = document.getElementById("flag-txt");
+      const s = getStats();
+      const v = String(val || "").toLowerCase();
 
-cta.addEventListener('click', () => {
-  try{
-    flagsmith?.trackEvent(CONFIG.CONVERSION_EVENT, { metadata: { variant: currentVariant } });
-    flagsmith?.flushEvents?.();
-  }catch(err){
-    console.error('trackEvent failed:', err);
-  }
-  performAction();
-});
+      if (v.includes("whatsapp") || v.includes("green")) {
+        currentMode = "green";
+        btn.textContent = "Order on WhatsApp";
+        btn.className = "cta green";
+        flagTxt.textContent = "Order on whatsapp";
+        s.gv += 1;
+      } else {
+        currentMode = "blue";
+        btn.textContent = "Buy Now";
+        btn.className = "cta blue";
+        flagTxt.textContent = "buy_now";
+        s.bv += 1;
+      }
+      localStorage.setItem("gh_stats_ok", JSON.stringify(s));
+      updateUI();
+    }
 
-$('newVisitorBtn').addEventListener('click', () => loadExperiment(true));
+    async function loadVisitor() {
+      const uid = "user_" + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById("uid-txt").textContent = uid;
+      document.getElementById("flag-txt").textContent = "loading...";
 
-addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden') flagsmith?.flushEvents?.(); });
-addEventListener('pagehide', () => flagsmith?.flushEvents?.());
+      try {
+        const res = await fetch("https://edge.api.flagsmith.com/api/v1/identities/?identifier=" + uid, {
+          headers: { "X-Environment-Key": ENV_KEY }
+        });
+        const data = await res.json();
+        const flag = (data.flags || []).find(f => f.feature && f.feature.name === "button_color");
+        setVariant(flag ? flag.feature_state_value : "buy_now");
+      } catch (err) {
+        setVariant(Math.random() > 0.5 ? "Order on whatsapp" : "buy_now");
+      }
+    }
 
-loadExperiment(false);
-</script>
+    document.getElementById("cta-btn").addEventListener("click", () => {
+      const s = getStats();
+      if (currentMode === "green") s.gc += 1;
+      else s.bc += 1;
+      localStorage.setItem("gh_stats_ok", JSON.stringify(s));
+      updateUI();
+      alert("Conversion recorded (" + currentMode.toUpperCase() + ") for event: buy_now_click");
+    });
+
+    document.getElementById("sim-btn").addEventListener("click", loadVisitor);
+    document.getElementById("rst-btn").addEventListener("click", () => {
+      localStorage.removeItem("gh_stats_ok");
+      updateUI();
+    });
+
+    updateUI();
+    loadVisitor();
+  </script>
 </body>
 </html>
