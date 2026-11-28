@@ -13,7 +13,126 @@
     :root{ --bg:#17160f; --card:#211f17; --ink:#f1ede2; --muted:#a8a293; --line:#38352a; --brand:#38bdf8; --brand-ink:#0f172a; --wa:#2fb86b; }
   }
   *{box-sizing:border-box}
+<!-- Fixed Live A/B Experiment Graph & Telemetry -->
+<div id="ab-telemetry-panel" style="max-width: 900px; margin: 24px auto; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-family: system-ui, -apple-system, sans-serif;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 10px;">
+    <div>
+      <h3 style="margin: 0; font-size: 16px; color: #0f172a;">📊 Live A/B Conversion Graph (Flagsmith SDK)</h3>
+      <p style="margin: 2px 0 0; font-size: 12px; color: #64748b;">Real-time CTR comparison: Blue CTA vs WhatsApp CTA</p>
+    </div>
+    <button id="reset-ab-btn" style="padding: 6px 12px; font-size: 12px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer;">Reset Graph</button>
+  </div>
 
+  <!-- Vertical Bar Chart -->
+  <div style="display: flex; align-items: flex-end; justify-content: space-around; height: 180px; padding: 16px 24px 0; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
+    <!-- Bar 1: Control -->
+    <div style="display: flex; flex-direction: column; align-items: center; width: 38%;">
+      <span id="ctrl-rate-top" style="font-size: 13px; font-weight: 700; color: #1d4ed8; margin-bottom: 6px;">0% CTR</span>
+      <div style="width: 64px; height: 120px; background: #dbeafe; border-radius: 8px 8px 0 0; display: flex; align-items: flex-end; overflow: hidden;">
+        <div id="ctrl-vbar" style="width: 100%; height: 4%; background: #2563eb; transition: height 0.35s ease;"></div>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; color: #1e293b; margin-top: 8px;">Control (Blue)</span>
+    </div>
+
+    <!-- Bar 2: Variation -->
+    <div style="display: flex; flex-direction: column; align-items: center; width: 38%;">
+      <span id="var-rate-top" style="font-size: 13px; font-weight: 700; color: #15803d; margin-bottom: 6px;">0% CTR</span>
+      <div style="width: 64px; height: 120px; background: #dcfce7; border-radius: 8px 8px 0 0; display: flex; align-items: flex-end; overflow: hidden;">
+        <div id="var-vbar" style="width: 100%; height: 4%; background: #16a34a; transition: height 0.35s ease;"></div>
+      </div>
+      <span style="font-size: 12px; font-weight: 600; color: #1e293b; margin-top: 8px;">Variation (Green)</span>
+    </div>
+  </div>
+
+  <!-- Numeric Summary -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
+    <div style="padding: 10px 14px; background: #eff6ff; border-radius: 8px; color: #1e3a8a;">
+      <strong>Blue CTA:</strong> <span id="ctrl-views">0</span> Visitors &bull; <span id="ctrl-clicks">0</span> Clicks
+    </div>
+    <div style="padding: 10px 14px; background: #f0fdf4; border-radius: 8px; color: #14532d;">
+      <strong>Green CTA:</strong> <span id="var-views">0</span> Visitors &bull; <span id="var-clicks">0</span> Clicks
+    </div>
+  </div>
+</div>
+
+<script>
+  function getABStats() {
+    return JSON.parse(localStorage.getItem('gram_haat_ab_v2')) || {
+      ctrlViews: 0, ctrlClicks: 0, varViews: 0, varClicks: 0
+    };
+  }
+
+  function renderABGraph() {
+    const s = getABStats();
+    const ctrlRate = s.ctrlViews ? Math.round((s.ctrlClicks / s.ctrlViews) * 100) : 0;
+    const varRate = s.varViews ? Math.round((s.varClicks / s.varViews) * 100) : 0;
+
+    document.getElementById('ctrl-views').textContent = s.ctrlViews;
+    document.getElementById('ctrl-clicks').textContent = s.ctrlClicks;
+    document.getElementById('ctrl-rate-top').textContent = ctrlRate + '% CTR';
+    document.getElementById('ctrl-vbar').style.height = Math.max(ctrlRate, 4) + '%';
+
+    document.getElementById('var-views').textContent = s.varViews;
+    document.getElementById('var-clicks').textContent = s.varClicks;
+    document.getElementById('var-rate-top').textContent = varRate + '% CTR';
+    document.getElementById('var-vbar').style.height = Math.max(varRate, 4) + '%';
+  }
+
+  function detectActiveCTA() {
+    const btns = Array.from(document.querySelectorAll('button, a')).filter(
+      el => !el.closest('#ab-telemetry-panel')
+    );
+    return btns.find(el => {
+      const t = (el.innerText || '').toLowerCase();
+      return t.includes('buy now') || t.includes('whatsapp');
+    });
+  }
+
+  function recordNewImpression() {
+    setTimeout(() => {
+      const cta = detectActiveCTA();
+      if (!cta) return;
+      const isGreen = (cta.innerText || '').toLowerCase().includes('whatsapp');
+      const s = getABStats();
+      if (isGreen) s.varViews += 1;
+      else s.ctrlViews += 1;
+      localStorage.setItem('gram_haat_ab_v2', JSON.stringify(s));
+      renderABGraph();
+    }, 600);
+  }
+
+  document.getElementById('reset-ab-btn').addEventListener('click', () => {
+    localStorage.removeItem('gram_haat_ab_v2');
+    renderABGraph();
+  });
+
+  // Event delegation for CTA clicks & Simulate New Visitor button
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#ab-telemetry-panel')) return;
+    const targetBtn = e.target.closest('button, a');
+    if (!targetBtn) return;
+    const txt = (targetBtn.innerText || '').toLowerCase();
+
+    if (txt.includes('simulate new visitor')) {
+      recordNewImpression();
+    } else if (txt.includes('whatsapp')) {
+      const s = getABStats();
+      s.varClicks += 1;
+      localStorage.setItem('gram_haat_ab_v2', JSON.stringify(s));
+      renderABGraph();
+    } else if (txt.includes('buy now')) {
+      const s = getABStats();
+      s.ctrlClicks += 1;
+      localStorage.setItem('gram_haat_ab_v2', JSON.stringify(s));
+      renderABGraph();
+    }
+  });
+
+  window.addEventListener('load', () => {
+    renderABGraph();
+    recordNewImpression();
+  });
+</script>
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
   header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
   header b{font-size:1.1rem;color:#2f6b3a}
